@@ -1,0 +1,65 @@
+{
+  "name": "nextjs-dynamodb-cache",
+  "version": "0.1.0",
+  "description": "Drop-in Next.js 14/15/16 CacheHandler that stores ISR cache and tag revalidation in DynamoDB. Survives deploys on AWS Amplify, Lambda, App Runner, and other ephemeral runtimes.",
+  "keywords": [
+    "nextjs",
+    "next.js",
+    "isr",
+    "cache",
+    "cache-handler",
+    "dynamodb",
+    "aws",
+    "amplify",
+    "lambda",
+    "revalidate",
+    "revalidatetag"
+  ],
+  "license": "MIT",
+  "author": "Sufyan Osamah",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sufyman/nextjs-dynamodb-cache"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./create-table": {
+      "types": "./dist/create-table.d.ts",
+      "import": "./dist/create-table.js"
+    }
+  },
+  "bin": {
+    "nextjs-dynamodb-cache-create-table": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.600.0",
+    "@aws-sdk/lib-dynamodb": "^3.600.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "aws-sdk-client-mock": "^4.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
